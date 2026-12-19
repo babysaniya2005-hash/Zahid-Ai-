@@ -35,7 +35,7 @@ Mujhse kuch bhi pucho, main har sawal ka ASLI jawab dunga!</div>
 <button id="sendBtn">➤</button>
 </div>
 <script>
-const API_KEY = "YAHAN_APNI_KEY_DALO";
+const API_KEY = "AQ.Ab8RN6LryjZnwT79kjUubLV0tA1duTMuc-zKfSHVRJm7_pehzw";
 let chat = document.getElementById('chat');
 let input = document.getElementById('text');
 let btn = document.getElementById('sendBtn');
@@ -57,13 +57,12 @@ async function send(){
     img.onload = function(){ a.textContent = "Lo! Tumhari photo ban gayi! Kaisi lagi?"; a.appendChild(img); chat.scrollTop = chat.scrollHeight; };
     return;
   }
-  if(API_KEY == "YAHAN_APNI_KEY_DALO"){ a.textContent = "Bhai! Pehle upar wali line me apni KEY dalo! Google AI Studio se FREE Key le ke dalo, tabhi asli jawab aayega!"; return; }
   try{
     let prompt = "Tum ZAHID AI ho, bilkul Meta AI jaisa smart, warm, friendly dost ho. Duniya ke HAR question ka ASLI, SAHI jawab dena hai, kabhi ek hi ratta jawab nahi dena. Aasaan Hindi me, Example ke saath samjhao. Coding ho to pura Code do. Har jawab ke aakhri me pucho 'Aur kuch puchna hai?'. Sawal: " + t;
     let res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + API_KEY, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({contents:[{parts:[{text: prompt}]}]})});
     let data = await res.json();
     let ans = data.candidates?.[0]?.content?.parts?.[0]?.text;
-    if(ans){ a.textContent = ans; } else { a.textContent = "Key me problem hai! Nayi Key bana ke dalo! Error: " + JSON.stringify(data).substring(0,200); }
+    if(ans){ a.textContent = ans; } else { a.textContent = "Key me problem hai! Error: " + JSON.stringify(data).substring(0,300); }
   }catch(e){ a.textContent = "Net me problem hai! Dobara try karo!"; }
   chat.scrollTop = chat.scrollHeight;
 }
