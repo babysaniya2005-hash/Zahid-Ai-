@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZAHID AI - Sabse Best AI</title>
+<title>ZAHID AI</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f0f2f5;height:100vh;display:flex;flex-direction:column}
@@ -31,48 +31,82 @@ body{background:#f0f2f5;height:100vh;display:flex;flex-direction:column}
 <body>
 <div class="top">
 <img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png">
-<div><h1>ZAHID AI 👑</h1><p>● Online - Competition Ka Sabse BEST AI</p></div>
+<div><h1>ZAHID AI ✨</h1><p>● Online</p></div>
 </div>
-
 <div class="lang">
 <button class="active" onclick="setLang('Hindi',this)">🇮🇳 Hindi</button>
 <button onclick="setLang('Hinglish',this)">💬 Hinglish</button>
 <button onclick="setLang('English',this)">🇬🇧 English</button>
 <button onclick="setLang('Urdu',this)">🕌 Urdu</button>
 <button onclick="setLang('Marathi',this)">🚩 Marathi</button>
-<button onclick="setLang('Arabic',this)">🌙 Arabic</button>
 </div>
-
 <div id="chat">
-<div class="msg ai">Assalam-o-Alaikum! 👋
-Main <b>ZAHID AI 👑</b> hun - Competition Ka Sabse BEST AI!
-
-Meri khasiyat:
-🏆 Har sawal ka jawab - Duniya ka koi bhi sawal
-🌍 Har Language me - Hindi, English, Urdu, Marathi, Sab me!
-💡 Sabse BEST Explanation - Example + Story ke saath
-💻 Coding + 📊 Commerce + 📚 Padhai - Sab kuch!
-
-Upar se Language chuno, neeche se sawal pucho!</div>
-<div class="quick">
-<button onclick="ask('Mujhe ek best business idea do')">💼 Business Idea</button>
+<div class="msg ai"> hello "👋
+Main <b>ZAHID AI</b> hun!, main har sawal ka jawab dunga!
+ 📷</div>
+<div class="quik 
 <button onclick="ask('Python me game ka code do')">💻 Coding</button>
-<button onclick="ask('Mujhe motivation do')">🔥 Motivation</button>
+<"ask('GST kya hai?')">🧾 GST<> onclick="ask('Mujhe business idea do')">💼 Business</
 </div>
 </div>
 <div id="preview"><img id="prevImg"><button onclick="cancelPhoto()" style="padding:10px;border-radius:10px">❌ Hataye</button></div>
 <div class="bottom">
 <label class="btn" style="background:#e4e6eb;display:flex;align-items:center;justify-content:center">📷<input type="file" id="photo" accept="image/*" hidden></label>
-<input id="text" placeholder="Duniya ka koi bhi sawal pucho...">
-<button class="btn sendBtn" onclick="send()">➤</button>
+<input id="text" placeholder="Sawal pucho ya photo banao likho...">
+<button class="btn sendBtn" id="sendBtn">➤</button>
 </div>
 <script>
 const API_KEY = "PASTE_YAHAN_APNI_KEY";
 let myLang="Hindi";
 let selectedPhoto=null, selectedBase64=null;
 let chat=document.getElementById('chat');
-function setLang(l,btn){myLang=l; document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('active')); btn.classList.add('active');}
+function setLang(l,btn){myLang=l; document.querySelectorAll('.lang button' photo create).forEach(b=>b.classList.remove('active')); btn.classList.add('active');}
 document.getElementById('photo').addEventListener('change',e=>{
  let f=e.target.files[0]; if(!f) return;
  let r=new FileReader();
- r.onload=()=>{selectedPhoto=r.result; selectedBase64=r.result.split(',')[1]; document.getElementById('prevImg').src=r.result; document.getElementById('preview
+ r.onload=()=>{selectedPhoto=r.result; selectedBase64=r.result.split(',')[1]; document.getElementById('prevImg').src=r.result; document.getElementById('preview').style.display='flex';};
+ r.readAsDataURL(f);
+});
+function cancelPhoto(){selectedPhoto=null;selectedBase64=null;document.getElementById('preview').style.display='none';}
+function ask(q){document.getElementById('text').value=q; send();}
+async function send(){
+ let input=document.getElementById('question');
+ let t=input.value.trim();
+ if(!t && !selectedPhoto){alert('Pehle kuch likho!'); return;}
+ let d=document.createElement('div'); d.className='msg user'; d.textContent=t||'Ye photo dekho';
+ if(selectedPhoto){let im=document.createElement('img'); im.src=selectedPhoto; d.appendChild(im);}
+ chat.appendChild(d); input.value='';
+ let myPhoto=selectedBase64; cancelPhoto(); chat.scrollTop=chat.scrollHeight;
+
+ // 👇 PHOTO BANANE WALA HISSA 👇
+ let low=t.toLowerCase();
+ if(low.includes('photo')||low.includes('image')||low.includes('tasveer')||low.includes('picture')||low.includes('draw')||low.includes('banao')||low.includes('banake')||low.includes('generate')){
+  let loading=document.createElement('div'); loading.className='msg ai'; loading.textContent='Photo bana raha hun... 📷✨ Ruko...'; chat.appendChild(loading); chat.scrollTop=chat.scrollHeight;
+  let promptForPhoto = t.replace(/photo|image|tasveer|picture|banao|banake|generate|draw|mujhe|ek|karo|please/gi,'').trim() || 'beautiful scenery';
+  let imgUrl = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(promptForPhoto + ', beautiful, high quality, realistic') + '?width=512&height=512&seed=' + Math.floor(Math.random()*10000);
+  let img=document.createElement('img'); img.src=imgUrl;
+  img.onload=()=>{ loading.textContent='Lo Zahid! Tumhari photo ban gayi! 👇😍'; loading.appendChild(img); chat.scrollTop=chat.scrollHeight; };
+  img.onerror=()=>{ loading.textContent='Photo banane me thoda time laga, dobara try karo!'; };
+  return;
+ }
+
+ // 👇 HAR QUESTION KA JAWAB WALA HISSA 👇
+ let loading=document.createElement('div'); loading.className='msg ai'; loading.textContent='ZAHID AI soch raha hai... ⏳'; chat.appendChild(loading); chat.scrollTop=chat.scrollHeight;
+ if(API_KEY=="PASTE_YAHAN_APNI_KEY"){loading.textContent='Bhai! Pehle Code me apni Gemini KEY dalo! Bina Key ke jawab nahi aayega!'; return;}
+ let teacherPrompt = "Tum ZAHID AI ho, ek smart aur dost jaisa Assistant ho. Tumhe duniya ke HAR QUESTION ka jawab dena hai, kabhi mana nahi karna, kabhi 'mujhe nahi pata' nahi bolna. Coding ho to pura Code do. Commerce, Science, Math, Business, Life, Duniya - kisi bhi cheez ka sawal ho to uska pura jawab do. Jawab isi Language me dena: "+myLang+". Har jawab achhe Explanation ke saath, Example ke saath do. Sawal ye hai: ";
+ let userText = teacherPrompt + (t || 'Is photo me kya hai?');
+ try{
+  let parts=[{text: userText}];
+  if(myPhoto) parts.push({inline_data:{mime_type:'image/jpeg', data:[STRIPPED]
+  let res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:parts}]})});
+  let data=await res.json();
+  let ans=data.candidates?.[0]?.content?.parts?.[0]?.text || 'Key galat hai! Google AI Studio se nayi Key le ke dalo!';
+  loading.textContent=ans;
+ }catch(e){ loading.textContent='Error! Net check karo! '+e; }
+ chat.scrollTop=chat.scrollHeight;
+}
+document.getElementById('sendBtn').addEventListener('click',send);
+document.getElementById('text').addEventListener('keypress',e=>{if(e.key==='Enter') send();});
+</script>
+</body>
+</html>
