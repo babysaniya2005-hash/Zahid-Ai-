@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ZAHID AI - Duniya Ka Har Kaam</title>
+</head>
+<body>
+<h1>ZAHID AI 🤖</h1>
+<p>Made by Zahid - Duniya Ka Har Kaam Karne Wala AI</p>
+<input type="text" id="userInput" placeholder="Kuch bhi poocho... Padhai, Business, Job, Kheti, Sehat">
+<button onclick="askAI()">Bhejo</button>
+<p><b>ZAHID AI ka jawab:</b></p>
+<p id="answer">Main yahan hu, duniya ka koi bhi kaam poocho!</p>
+<script>
+function askAI() {
+  var q = document.getElementById("userInput").value.toLowerCase();
+  var ans = document.getElementById("answer");
+  if(q.includes("physics") || q.includes("chemistry") || q.includes("maths") || q.includes("biology") || q.includes("science")) {
+    ans.innerHTML = "EDUCATION: Science ke liye roz 1 chapter, 10 sawal. Physics me V=IR, Chemistry me Carbon, Maths me practice, Biology me Diagram.";
+  } else if(q.includes("commerce") || q.includes("accounts") || q.includes("business studies")) {
+    ans.innerHTML = "COMMERCE: Accounts me Debit = Aane wala, Credit = Jaane wala. Business Studies me Case Study yaad karo.";
+  } else if(q.includes("arts") || q.includes("history") || q.includes("geography")) {
+    ans.innerHTML = "ARTS: History ko kahani bana ke yaad karo. Geography me Map practice karo.";
+  } else if(q.includes("business") || q.includes("dukaan") || q.includes("shop") || q.includes("marketing")) {
+    ans.innerHTML = "BUSINESS: 1. Roz 1 poster banao 2. Customer ko achhi service do 3. Rate saaf rakho 4. WhatsApp pe kaam dikhao 5. Hisab roz likho.";
+  } else if(q.includes("job") || q.includes("naukri") || q.includes("resume") || q.includes("interview")) {
+    ans.innerHTML = "JOB: Resume me apni skill likho. Interview me confident raho. Roz 1 nayi skill seekho - Computer, English, AI.";
+  } else if(q.includes("kheti") || q.includes("kisan") || q.includes("farming")) {
+    ans.innerHTML = "KHETI: Mausam dekh ke fasal lagao. Pani kam use karo. Mandi ka rate roz check karo.";
+  } else if(q.includes("sehat") || q.includes("health") || q.includes("bimari") || q.includes("bukhar")) {
+    ans.innerHTML = "SEHAT: Roz subah paani piyo, 30 min walk karo, junk food kam khao. Zyada tabiyat kharab ho to doctor ke paas jao.";
+  } else if(q.includes("paise") || q.includes("paisa") || q.includes("earning") || q.includes("kamai")) {
+    ans.innerHTML = "PAISA: Pehle skill seekho, phir kaam karo. Poster banao, Thumbnail banao. Roz thoda bachat karo.";
+  } else if(q.includes("kaun") || q.includes("naam") || q.includes("tum")) {
+    ans.innerHTML = "Main ZAHID AI hu, mujhe Zahid ne banaya hai. Main duniya ka har kaam karne ke liye bana hu.";
+  } else if(q.includes("hi") || q.includes("hello") || q.includes("salam")) {
+    ans.innerHTML = "Assalamualaikum! Main ZAHID AI hu. Batao kya kaam hai? Padhai, Business, Job, Kheti ya Sehat?";
+  } else {
+    ans.innerHTML = "Ye kaam bhi ZAHID AI karega! Thoda detail me poocho - jaise Business kaise badhaye, Job kaise paye.";
+  }
+}
+</script>
+<p>Made by Zahid | Duniya Ka Har Kaam | No API Key</p>
+</body>
+</html>
