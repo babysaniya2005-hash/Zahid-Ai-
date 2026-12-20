@@ -35,7 +35,6 @@ Mujhse kuch bhi pucho!</div>
 <button id="sendBtn">➤</button>
 </div>
 <script>
-const API_KEY = "AQ.Ab8RN6IsUPGltmwBaCWqesdoDLdWC8sHusUPw5hZY6cswW1K1Q";
 let chat = document.getElementById('chat');
 let input = document.getElementById('text');
 let btn = document.getElementById('sendBtn');
@@ -58,11 +57,10 @@ async function send(){
     return;
   }
   try{
-    let prompt = "Tum ZAHID AI ho, bilkul Meta AI jaisa smart, warm, friendly dost ho. Duniya ke HAR question ka ASLI, SAHI jawab dena hai. Aasaan Hindi me, Example ke saath samjhao. Coding ho to pura Code do. Sawal: " + t;
-    let res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {method:'POST', headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + API_KEY, 'x-goog-api-key': API_KEY}, body: JSON.stringify({contents:[{parts:[{text: prompt}]}]})});
-    let data = await res.json();
-    let ans = data.candidates?.[0]?.content?.parts?.[0]?.text;
-    if(ans){ a.textContent = ans; } else { a.textContent = "Error: " + JSON.stringify(data).substring(0,400); }
+    let prompt = "Tum ZAHID AI ho, Meta AI jaisa smart dost ho. Har sawal ka ASLI jawab aasaan Hindi me, example ke saath do. Sawal: " + t;
+    let res = await fetch("https://text.pollinations.ai/" + encodeURIComponent(prompt));
+    let ans = await res.text();
+    if(ans){ a.textContent = ans; } else { a.textContent = "Dobara try karo!"; }
   }catch(e){ a.textContent = "Net me problem hai! Dobara try karo!"; }
   chat.scrollTop = chat.scrollHeight;
 }
