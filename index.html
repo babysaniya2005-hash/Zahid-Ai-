@@ -59,10 +59,10 @@ async function send(){
   }
   try{
     let prompt = "Tum ZAHID AI ho, bilkul Meta AI jaisa smart, warm, friendly dost ho. Duniya ke HAR question ka ASLI, SAHI jawab dena hai. Aasaan Hindi me, Example ke saath samjhao. Coding ho to pura Code do. Sawal: " + t;
-    let res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + API_KEY, {method:'POST', headers:{'Content-Type':'application/json', 'x-goog-api-key': API_KEY}, body: JSON.stringify({contents:[{parts:[{text: prompt}]}]})});
+    let res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {method:'POST', headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + API_KEY, 'x-goog-api-key': API_KEY}, body: JSON.stringify({contents:[{parts:[{text: prompt}]}]})});
     let data = await res.json();
     let ans = data.candidates?.[0]?.content?.parts?.[0]?.text;
-    if(ans){ a.textContent = ans; } else { a.textContent = "Error aaya: " + JSON.stringify(data).substring(0,400); }
+    if(ans){ a.textContent = ans; } else { a.textContent = "Error: " + JSON.stringify(data).substring(0,400); }
   }catch(e){ a.textContent = "Net me problem hai! Dobara try karo!"; }
   chat.scrollTop = chat.scrollHeight;
 }
