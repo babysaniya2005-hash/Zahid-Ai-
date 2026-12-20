@@ -21,24 +21,38 @@ body{font-family:Arial;background:#fff;margin:0;display:flex;flex-direction:colu
 </head>
 <body>
 <div class="top"><img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png"><div><h1>ZAHID AI ✨</h1><p>● Online</p></div></div>
-<div id="chat"><div class="msg ai">Hi! Main ZAHID AI hun! Mujhse kuch bhi pucho!</div></div>
+<div id="chat"><div class="msg ai">Hi! Main ZAHID AI hun! Mujhse kuch bhi pucho - Taj Mahal, India, Cricket, Science - sab ka sahi jawab dunga!</div></div>
 <div class="bottom"><input id="text" placeholder="Kuch bhi likho..."><button id="sendBtn">➤</button></div>
 <script>
 let chat=document.getElementById('chat'),input=document.getElementById('text'),btn=document.getElementById('sendBtn');
+let gyaan={
+"taj mahal":"Taj Mahal Agra, Uttar Pradesh me hai! Ise Mughal Badshah Shah Jahan ne apni Biwi Mumtaz Mahal ki yaad me banwaya tha! Ye duniya ke 7 Ajoobo me se ek hai aur safed sangmarmar se bana hai!",
+"india":"India hamara desh hai! Rajdhani New Delhi hai! India me 28 Rajya hain! Sabse bada shehar Mumbai hai!",
+"pm":"India ke PM Narendra Modi hain!",
+"pune":"Pune Maharashtra ka bada shehar hai! Ise Oxford of the East kehte hain!",
+"cricket":"Cricket India ka sabse pasandida khel hai! India ne 1983 aur 2011 me World Cup jeeta tha!",
+"computer":"Computer ek machine hai jo hamare kaam ko aasaan karti hai! Isse hum padhai, kaam aur game kar sakte hain!",
+"ai":"AI matlab Artificial Intelligence! Matlab computer ko insaan jaisa sochna sikhana!",
+"hi":"Hi! Kaise ho? Mujhse kuch bhi pucho!",
+"kaise ho":"Main badhiya hun! Tum batao, kya puchna hai?",
+"tum kaun":"Main ZAHID AI hun! Zahid ne mujhe banaya hai!",
+"photo":"Photo ke liye 'photo banao' likho, jaise 'cat ki photo banao'!"
+};
 async function send(){
 let t=input.value.trim(); if(!t){alert("Pehle kuch likho!");return;}
 let d=document.createElement('div'); d.className='msg user'; d.textContent=t; chat.appendChild(d); input.value="";
-let a=document.createElement('div'); a.className='msg ai'; a.textContent="Soch raha hun... (45 sec lag sakta hai)"; chat.appendChild(a); chat.scrollTop=chat.scrollHeight;
+let a=document.createElement('div'); a.className='msg ai'; a.textContent="Soch raha hun..."; chat.appendChild(a); chat.scrollTop=chat.scrollHeight;
 let low=t.toLowerCase();
 if(low.includes("photo")||low.includes("image")||low.includes("banao")||low.includes("picture")||low.includes("tasveer")){
 let img=document.createElement('img'); img.src="https://image.pollinations.ai/prompt/"+encodeURIComponent(t)+"?width=512&height=512&seed="+Math.floor(Math.random()*10000);
 img.onload=function(){a.textContent="Lo! Tumhari photo ban gayi!"; a.appendChild(img); chat.scrollTop=chat.scrollHeight;}; return;}
+for(let k in gyaan){ if(low.includes(k)){ a.textContent=gyaan[k]+" \n\nAur kuch puchna hai?"; chat.scrollTop=chat.scrollHeight; return; } }
 try{
-let res=await fetch("https://text.pollinations.ai/openai",{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:"openai-fast",messages:[{role:"system",content:"Tum ZAHID AI ho, Meta AI jaisa smart dost ho. Har sawal ka ASLI jawab aasaan Hindi me do."},{role:"user",content:t}]})});
+let topic=t.replace(/kahan hai|kya hai|kaun hai|batao|kya|hai|kaun|\?/gi,"").trim();
+let res=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(topic));
 let data=await res.json();
-let ans=data.choices?.[0]?.message?.content;
-if(ans){a.textContent=ans;}else{a.textContent="Thoda ruk ke dobara try karo! 45 sec rukna padta hai!";}
-}catch(e){a.textContent="Net me problem hai! Dobara try karo!";}
+if(data.extract){ a.textContent=data.extract+" \n\nAur kuch puchna hai?"; } else { a.textContent="Ye sawal mujhe nahi pata, par tum 'Taj Mahal kahan hai?' ya 'India kya hai?' puch ke dekho! \n\nAur kuch puchna hai?"; }
+}catch(e){ a.textContent="Net me problem hai! 'Taj Mahal kahan hai?' puch ke dekho!"; }
 chat.scrollTop=chat.scrollHeight;
 }
 btn.addEventListener('click',send);
