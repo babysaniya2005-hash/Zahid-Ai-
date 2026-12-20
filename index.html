@@ -58,9 +58,9 @@ async function send(){
   }
   try{
     let prompt = "Tum ZAHID AI ho, Meta AI jaisa smart dost ho. Har sawal ka ASLI jawab aasaan Hindi me, example ke saath do. Sawal: " + t;
-    let res = await fetch("https://text.pollinations.ai/" + encodeURIComponent(prompt));
+    let res = await fetch("https://text.pollinations.ai/" + encodeURIComponent(prompt) + "?model=openai");
     let ans = await res.text();
-    if(ans){ a.textContent = ans; } else { a.textContent = "Dobara try karo!"; }
+    if(ans && !ans.includes("Invalid model")){ a.textContent = ans; } else { a.textContent = "Dobara try karo, Model me dikkat thi!"; }
   }catch(e){ a.textContent = "Net me problem hai! Dobara try karo!"; }
   chat.scrollTop = chat.scrollHeight;
 }
